@@ -1,0 +1,101 @@
+/* --- Menggunakan Basis Style Register --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #23a6d5, #23d5ab, #ee7752, #e73c7e);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    position: relative;
+    width: 450px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    color: #fff;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Tombol Kembali di Pojok Kiri Atas */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+.back-btn:hover { opacity: 1; text-decoration: underline; }
+
+.input-group { position: relative; margin-bottom: 20px; }
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 10px 20px 10px 45px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    color: #fff;
+    outline: none;
+    font-size: 15px;
+}
+
+.input-group select option { background: #333; color: #fff; }
+
+/* Style untuk Input Read-Only (NIM & Email) */
+.disabled-input input {
+    background: rgba(0, 0, 0, 0.1); /* Lebih gelap */
+    color: rgba(255, 255, 255, 0.6);
+    cursor: not-allowed;
+    border: none;
+}
+
+.input-group i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 18px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    background: #fff;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-submit:hover { transform: scale(1.02); background: #f0f0f0; }

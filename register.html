@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun Event Kampus</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style_register.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Join Event Kampus</h2>
+        
+        <form id="formRegister">
+            <div class="input-group">
+                <i class="fas fa-id-card"></i>
+                <input type="text" id="nim" placeholder="NIM Mahasiswa" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="nama" placeholder="Nama Lengkap" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-graduation-cap"></i>
+                <select id="jurusan" required>
+                    <option value="" disabled selected>Pilih Jurusan...</option>
+                    
+                    <option value="Informatika">Informatika</option>
+                    <option value="Teknik Industri">Teknik Industri</option>
+                    <option value="DKV">DKV (Desain Komunikasi Visual)</option>
+                    <option value="Manajemen Retail">Manajemen Retail</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="Email Kampus" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password Aman" required>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnDaftar">Daftar Sekarang</button>
+        </form>
+
+        <div class="footer-text">
+            Sudah punya akun? <a href="login.html">Login di sini</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="script_register.js"></script>
+
+</body>
+</html>

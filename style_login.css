@@ -1,0 +1,152 @@
+/* --- style_login.css --- */
+
+/* 1. SETUP GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Gradient yang sedikit berbeda (Lebih gelap/elegan untuk Login) */
+    background: linear-gradient(-45deg, #23a6d5, #23d5ab, #ee7752, #e73c7e);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. CONTAINER KARTU */
+.container {
+    position: relative;
+    width: 380px; /* Sedikit lebih kecil dari register */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    color: #fff;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* 3. INPUT FORM */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 20px;
+    padding-left: 45px; /* Ruang icon kiri */
+    padding-right: 40px; /* Ruang icon mata kanan */
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Icon Kiri (Amplop/Gembok) */
+.input-group i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+/* Icon Kanan (Toggle Password) */
+.input-group .toggle-password {
+    left: auto;     /* Reset posisi kiri */
+    right: 15px;    /* Pindah ke kanan */
+    cursor: pointer;
+    pointer-events: all; /* Agar bisa diklik */
+    font-size: 16px;
+    opacity: 0.7;
+    transition: 0.2s;
+}
+
+.input-group .toggle-password:hover {
+    opacity: 1;
+}
+
+/* 4. TOMBOL MASUK */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: #fff;
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-submit:hover {
+    transform: scale(1.05);
+    background: #f0f0f0;
+    color: #23a6d5;
+}
+
+/* 5. FOOTER */
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.footer-text a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* Animasi Loading */
+.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}

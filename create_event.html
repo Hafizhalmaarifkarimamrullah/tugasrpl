@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajukan Event Baru</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Khusus Halaman Ini -->
+    <link rel="stylesheet" href="style_create_event.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header & Tombol Kembali -->
+        <div class="header-section">
+            <a href="dashboard_mahasiswa.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Batal
+            </a>
+            <h2>Buat Event Baru</h2>
+        </div>
+        
+        <form id="formEvent" enctype="multipart/form-data">
+            
+            <!-- 1. Upload Poster (Area Drag & Drop) -->
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="poster" name="poster" accept="image/*" hidden>
+                <div class="upload-content" id="uploadContent">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <p>Klik atau Seret Poster Event di sini</p>
+                    <span class="info-text">(Format JPG/PNG, Max 2MB)</span>
+                </div>
+                <!-- Preview Gambar -->
+                <img id="imagePreview" class="image-preview" src="" alt="Preview Poster">
+                <!-- Tombol Hapus Gambar (Muncul saat ada gambar) -->
+                <button type="button" id="removeImageBtn" class="remove-btn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- 2. Detail Event -->
+            <div class="form-grid">
+                <!-- Nama Event -->
+                <div class="input-group">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="text" id="nama_event" placeholder="Nama Event (Contoh: Seminar Tech)" required>
+                </div>
+
+                <!-- Tanggal -->
+                <div class="input-group">
+                    <i class="fas fa-clock"></i>
+                    <input type="text" id="tanggal" placeholder="Tanggal Pelaksanaan" onfocus="(this.type='date')" onblur="(this.type='text')" required>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="lokasi" placeholder="Lokasi (Contoh: Aula Utama)" required>
+                </div>
+
+                <!-- Kapasitas -->
+                <div class="input-group">
+                    <i class="fas fa-users"></i>
+                    <input type="number" id="kapasitas" placeholder="Kapasitas Peserta" required>
+                </div>
+            </div>
+
+            <!-- Deskripsi -->
+            <div class="input-group full-width">
+                <i class="fas fa-align-left textarea-icon"></i>
+                <textarea id="deskripsi" placeholder="Jelaskan detail event kamu semenarik mungkin..."></textarea>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" class="btn-submit" id="btnSimpan">
+                <i class="fas fa-paper-plane"></i> Ajukan Event
+            </button>
+        </form>
+    </div>
+
+    <!-- Library SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Logika Javascript -->
+    <script src="script_create_event.js"></script>
+
+</body>
+</html>

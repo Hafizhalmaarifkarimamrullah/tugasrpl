@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profil - Event Kampus</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Style -->
+    <link rel="stylesheet" href="style_edit_profile.css">
+</head>
+<body>
+
+    <!-- 
+      PENTING: style="display: none;"
+      Halaman ini disembunyikan secara default.
+      Hanya akan dimunculkan oleh script_edit_profile.js jika User ID ditemukan.
+    -->
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- Tombol Kembali -->
+        <a href="dashboard_mahasiswa.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+        
+        <h2>Edit Profil</h2>
+        
+        <form id="formEdit">
+            <!-- NIM (Read-Only / Tidak Bisa Diedit) -->
+            <div class="input-group disabled-input">
+                <i class="fas fa-id-card"></i>
+                <input type="text" id="nim" placeholder="NIM" disabled>
+            </div>
+
+            <!-- Email (Read-Only / Tidak Bisa Diedit) -->
+            <div class="input-group disabled-input">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="Email" disabled>
+            </div>
+
+            <!-- Nama Lengkap (Bisa Diedit) -->
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="nama" placeholder="Nama Lengkap" required>
+            </div>
+
+            <!-- Jurusan (Dropdown Bisa Diedit) -->
+            <div class="input-group">
+                <i class="fas fa-graduation-cap"></i>
+                <select id="jurusan" required>
+                    <option value="" disabled>Pilih Jurusan...</option>
+                    <option value="Informatika">Informatika</option>
+                    <option value="Teknik Industri">Teknik Industri</option>
+                    <option value="DKV">DKV (Desain Komunikasi Visual)</option>
+                    <option value="Manajemen Retail">Manajemen Retail</option>
+                </select>
+            </div>
+
+            <!-- Password Baru (Opsional) -->
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password Baru (Kosongkan jika tidak ganti)">
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnSimpan">
+                Simpan Perubahan
+            </button>
+        </form>
+    </div>
+
+    <!-- Script Library SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Logic Javascript -->
+    <script src="script_edit_profile.js"></script>
+
+</body>
+</html>

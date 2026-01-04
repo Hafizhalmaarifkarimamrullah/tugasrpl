@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Moderasi Event</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Gunakan Style Dashboard yang sudah ada + Style Admin -->
+    <link rel="stylesheet" href="style_dashboard.css">
+    <link rel="stylesheet" href="style_dashboard_admin.css">
+</head>
+<body>
+
+    <!-- NAVBAR ADMIN -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i> Admin Panel
+        </div>
+
+        <div class="nav-right">
+            <!-- Profil Admin -->
+            <div class="profile-area" id="profileArea">
+                <div class="profile-text">
+                    <span class="welcome-label">Halo Admin,</span>
+                    <span class="user-name" id="adminNameDisplay">Loading...</span>
+                </div>
+                <div class="profile-pic" style="border-color: #ffd700;">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                
+                <!-- Dropdown Menu -->
+                <div class="dropdown-menu">
+                    <!-- Admin juga bisa edit profilnya sendiri -->
+                    <a href="edit_profile.html" class="menu-item">
+                        <i class="fas fa-user-cog"></i> Edit Profil
+                    </a>
+                    <a href="#" onclick="logout()" class="menu-item logout">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+        <div class="header-moderasi">
+            <h1><i class="fas fa-tasks"></i> Daftar Pengajuan Event</h1>
+            <p>Verifikasi event yang diajukan oleh mahasiswa.</p>
+        </div>
+
+        <!-- Container List Pengajuan (Akan diisi Javascript) -->
+        <div id="pendingList" class="pending-grid">
+            <!-- Loading State -->
+            <div class="loading-state">
+                <i class="fas fa-spinner fa-spin"></i> Memuat data pengajuan...
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Library -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Logic Admin -->
+    <script src="script_dashboard_admin.js"></script>
+
+</body>
+</html>

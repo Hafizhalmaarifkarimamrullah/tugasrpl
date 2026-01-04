@@ -1,0 +1,301 @@
+/* --- style_dashboard.css --- */
+
+/* 1. SETUP GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    /* Latar Belakang Warna-Warni Bergerak */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    padding-top: 80px; /* Memberi ruang agar konten tidak tertutup Navbar */
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. NAVBAR GLASSMORPHISM */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    
+    /* Efek Kaca */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    
+    z-index: 1000;
+    color: #fff;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Container Kanan (Tombol + Profil) */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Jarak antara tombol buat event dan profil */
+}
+
+/* 3. TOMBOL BUAT EVENT DI NAVBAR */
+.btn-create-nav {
+    /* Pastikan background terlihat jelas */
+    background: rgba(255, 255, 255, 0.2); 
+    color: #fff !important; /* Paksa warna putih agar tidak biru */
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap; /* Agar teks tidak turun ke bawah */
+}
+
+.btn-create-nav:hover {
+    background: #fff;
+    color: #e73c7e !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-create-nav i {
+    font-size: 14px;
+}
+
+/* 4. PROFILE AREA (POJOK KANAN) */
+.profile-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    position: relative; /* Untuk patokan dropdown */
+    padding: 5px 10px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.profile-area:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-text {
+    text-align: right;
+    line-height: 1.2;
+}
+
+.welcome-label {
+    display: block;
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* 5. DROPDOWN MENU */
+.dropdown-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 180px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+    display: none; /* Sembunyi dulu */
+    flex-direction: column;
+}
+
+/* Tampilkan dropdown saat profile-area di-hover */
+.profile-area:hover .dropdown-menu {
+    display: flex;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: #333;
+    padding: 12px 20px;
+    font-size: 14px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-item:hover {
+    background: #f0f0f0;
+    color: #e73c7e;
+}
+
+.menu-item.logout {
+    color: #d9534f;
+    border-top: 1px solid #eee;
+}
+
+/* 6. MAIN CONTENT LAYOUT */
+.main-content {
+    padding: 20px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* General Glass Card Style */
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Hero Section */
+.hero-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-buttons {
+    margin-top: 20px;
+}
+
+.btn-explore {
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #fff;
+    color: #e73c7e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-explore:hover {
+    transform: scale(1.05);
+}
+
+/* Grid Event */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.event-card {
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.event-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.event-card .date {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.event-card .desc {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.btn-detail {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: transparent;
+    color: #fff;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-detail:hover {
+    background: #fff;
+    color: #e73c7e;
+}
+
+/* Responsif untuk Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    
+    .logo span {
+        display: none; /* Sembunyikan teks logo jika layar sempit */
+    }
+
+    .profile-text {
+        display: none; /* Sembunyikan nama user di mobile */
+    }
+
+    .btn-create-nav span {
+        display: none; /* Hanya icon '+' di mobile */
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+}

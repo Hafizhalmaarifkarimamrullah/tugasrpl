@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cari Event - Event Kampus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style_dashboard.css">
+    
+    <style>
+        /* CSS Tambahan Khusus Halaman Ini */
+        .poster-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .event-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .event-content {
+            flex-grow: 1;
+        }
+        .event-footer {
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+        .badge-verified {
+            background: #28a745;
+            color: #fff;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (Sama dengan Dashboard) -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-university"></i> Event Kampus
+        </div>
+        <div class="nav-right">
+            <a href="dashboard_mahasiswa.html" class="btn-create-nav" style="background: rgba(255,255,255,0.1);">
+                <i class="fas fa-home"></i> Kembali ke Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+        <div class="glass-card hero-section" style="text-align: left; margin-bottom: 30px;">
+            <h1>Temukan Event Seru!</h1>
+            <p>Daftar event resmi yang telah diverifikasi dan siap untuk kamu ikuti.</p>
+        </div>
+
+        <!-- Container Event (Diisi JS) -->
+        <div id="eventsContainer" class="event-grid">
+            <div style="color: white; text-align: center; grid-column: 1/-1;">
+                <i class="fas fa-spinner fa-spin"></i> Memuat event terbaru...
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script_browse_events.js"></script>
+
+</body>
+</html>

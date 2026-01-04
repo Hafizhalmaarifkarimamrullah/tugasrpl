@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Event Kampus</title>
+    
+    <!-- Link Font & Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Link ke File CSS Login -->
+    <link rel="stylesheet" href="style_login.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Silakan masuk ke akun Anda</p>
+        
+        <form id="formLogin">
+            <!-- Input Email -->
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="Email Kampus" required>
+            </div>
+
+            <!-- Input Password -->
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required>
+                <!-- Ikon Mata (Show/Hide Password) -->
+                <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnLogin">Masuk</button>
+        </form>
+
+        <div class="footer-text">
+            Belum punya akun? <a href="register.html">Daftar di sini</a>
+        </div>
+    </div>
+
+    <!-- Script Library SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Link ke File Javascript Login -->
+    <script src="script_login.js"></script>
+
+</body>
+</html>

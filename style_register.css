@@ -1,0 +1,154 @@
+/* --- style_register.css (FULL VERSION) --- */
+
+/* 1. SETUP GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Latar Belakang Warna-Warni Bergerak */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. CONTAINER KARTU (GLASSMORPHISM) */
+.container {
+    position: relative;
+    width: 400px;
+    background: rgba(255, 255, 255, 0.1); /* Transparan */
+    border-radius: 20px;
+    backdrop-filter: blur(10px); /* Efek Blur Kaca */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    color: #fff;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* 3. INPUT FORM & DROPDOWN (JURUSAN) */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+/* Mengatur gaya Input Teks DAN Dropdown Select sekaligus */
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px 20px;
+    padding-left: 45px; /* Ruang agar teks tidak menabrak icon */
+    
+    /* Gaya Kaca Transparan */
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    border-radius: 30px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    
+    /* Menghapus gaya panah default browser yang kaku */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+/* Efek saat Input/Select diklik (Fokus) */
+.input-group input:focus,
+.input-group select:focus {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Mengatur Warna Placeholder */
+::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* KHUSUS SELECT: Mengatur Warna Opsi Dropdown */
+/* Opsi harus solid (tidak transparan) agar terbaca jelas */
+.input-group select option {
+    background-color: #333; /* Warna latar gelap */
+    color: #fff;            /* Warna teks putih */
+    padding: 10px;
+}
+
+/* 4. POSISI ICON */
+.input-group i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 18px;
+    /* Penting: Agar klik pada icon tembus ke input di belakangnya */
+    pointer-events: none; 
+    z-index: 10;
+}
+
+/* 5. TOMBOL DAFTAR */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: #fff;
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-submit:hover {
+    transform: scale(1.05); /* Membesar sedikit saat dihover */
+    background: #f0f0f0;
+    color: #e73c7e;
+}
+
+/* 6. FOOTER LOGIN */
+.footer-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.footer-text a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* 7. INDIKATOR LOADING */
+.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}

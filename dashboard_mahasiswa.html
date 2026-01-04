@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Mahasiswa</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Dashboard -->
+    <link rel="stylesheet" href="style_dashboard.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-university"></i> Event Kampus
+        </div>
+
+        <div class="nav-right">
+            
+            <!-- MENU BARU: EVENT SAYA (Untuk melihat event yg dibuat sendiri) -->
+            <a href="my_events.html" class="btn-create-nav" style="margin-right: 10px;">
+                <i class="fas fa-folder-open"></i> Event Saya
+            </a>
+
+            <!-- TOMBOL BUAT EVENT -->
+            <a href="create_event.html" class="btn-create-nav">
+                <i class="fas fa-plus"></i> Buat Event
+            </a>
+
+            <!-- PROFILE AREA -->
+            <div class="profile-area" id="profileArea">
+                <div class="profile-text">
+                    <span class="welcome-label">Halo,</span>
+                    <span class="user-name" id="userNameDisplay">Loading...</span>
+                </div>
+                <div class="profile-pic">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                
+                <div class="dropdown-menu">
+                    <a href="edit_profile.html" class="menu-item"><i class="fas fa-user-edit"></i> Edit Akun</a>
+                    <a href="#" onclick="logout()" class="menu-item logout"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+        <div class="glass-card hero-section">
+            <h1>Selamat Datang di Portal Event!</h1>
+            <p>Temukan event seru, seminar, dan workshop untuk meningkatkan skill kamu.</p>
+            <div class="hero-buttons">
+                <a href="browse_events.html" class="btn-explore" style="text-decoration: none; display: inline-block;">
+                    Lihat Event Terbaru
+                </a>
+            </div>
+        </div>
+
+        <!-- JUDUL SECTION -->
+        <h3 style="color: white; margin-bottom: 15px; font-weight: 600;">Segera Berakhir / Terdekat</h3>
+
+        <!-- CONTAINER EVENT DINAMIS -->
+        <div class="event-grid" id="dashboardEventContainer">
+            <div style="color: white; text-align: center; grid-column: 1/-1;">
+                <i class="fas fa-spinner fa-spin"></i> Memuat event...
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script_dashboard.js"></script>
+
+</body>
+</html>
